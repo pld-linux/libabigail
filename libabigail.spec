@@ -6,12 +6,12 @@
 Summary:	Application Binary Interface Generic Analysis and Instrumentation Library
 Summary(pl.UTF-8):	Biblioteka do ogólnej analizy i porównywania ABI
 Name:		libabigail
-Version:	2.10
+Version:	3.0
 Release:	1
 License:	Apache v2.0 with LLVM Exception
 Group:		Libraries
 Source0:	https://sourceware.org/pub/libabigail/%{name}-%{version}.tar.xz
-# Source0-md5:	c5902dbbaa94de895342febb2c6834d8
+# Source0-md5:	5cd7fd6c347198d60d1af3981a5f54d9
 Patch0:		%{name}-info.patch
 URL:		https://www.sourceware.org/libabigail/
 BuildRequires:	autoconf >= 2.63
@@ -20,7 +20,7 @@ BuildRequires:	automake >= 1:1.11.1
 BuildRequires:	binutils-devel
 BuildRequires:	cpio
 %{?with_apidocs:BuildRequires:	doxygen}
-BuildRequires:	elfutils-devel >= 0.165
+BuildRequires:	elfutils-devel >= 0.171
 BuildRequires:	libbpf-devel
 # C++14
 BuildRequires:	libstdc++-devel >= 6:5
@@ -39,6 +39,8 @@ BuildRequires:	rpm-utils >= 1:4.16
 BuildRequires:	sed >= 4.0
 %{?with_apidocs:BuildRequires:	sphinx-pdg}
 BuildRequires:	tar >= 1:1.22
+# parallel sort (autodetected)
+BuildRequires:	tbb-devel >= 2018.2
 BuildRequires:	texinfo
 BuildRequires:	xxHash-devel >= 0.8.0
 BuildRequires:	xz-devel >= 1:5.2.0
@@ -204,7 +206,7 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/abipkgdiff
 %attr(755,root,root) %{_bindir}/kmidiff
 %{_libdir}/libabigail.so.*.*.*
-%ghost %{_libdir}/libabigail.so.9
+%ghost %{_libdir}/libabigail.so.10
 %dir %{_libdir}/libabigail
 %{_libdir}/libabigail/default.abignore
 %{_infodir}/abigail.info*
